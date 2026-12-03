@@ -1,6 +1,6 @@
 # Import python packages
 import streamlit as st
-from snowflake.snowpark.context import get_active_session
+# from snowflake.snowpark.context import get_active_session
 from snowflake.snowpark.functions import col # To use a Snowpark column function named `col`, we need to import it into our app. We’ll place the import statement close to where we plan to use it. This makes it easier for beginners to understand why it was imported and how it is used. In a later lab, we’ll move it up with other import statements to demonstrate better code organization.
 
 
@@ -21,8 +21,9 @@ st.write('The name on your Smoothie will be:', name_on_order)
 
 # st.write("Your favourite fruit is:", option)
 
-
-session = get_active_session()
+cnx = st.connection("snowflake") #adding it inorder to work in Snis
+session = cnx.session()
+# session = get_active_session()
 my_dataframe = session.table("smoothies.public.fruit_options").select(col('fruit_name'))
 # st.dataframe(data = my_dataframe, use_container_width=True)
 
