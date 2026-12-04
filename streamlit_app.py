@@ -54,7 +54,7 @@ if ingredients_list:
     ingredients_string = ''
     for fruit_chosen in ingredients_list:
         ingredients_string += fruit_chosen + ' '
-        fruit_chosen = "watermelon"
+        st.subheader(fruit_chosen + 'Nutrition Information')
         url = f"https://my.smoothiefroot.com/api/fruit/{fruit_chosen.strip()}"
         smoothiefroot_response = requests.get(url)
         # st.text(smoothiefroot_response.json())
