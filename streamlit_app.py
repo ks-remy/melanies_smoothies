@@ -33,8 +33,8 @@ my_dataframe = session.sql("SELECT FRUIT_NAME,SEARCH_ON FROM smoothies.public.fr
 
 #Convert the snowpark Dataframe to PAndas Dataframe so we can use the LOC function
 pd_df= my_dataframe.to_pandas()
-st.dataframe(pd_df)
-st.stop()
+# st.dataframe(pd_df)
+# st.stop()
 
 # The Streamlit Multi-select Widget
 # Add a Multiselect
@@ -45,7 +45,8 @@ st.stop()
 #     This keeps the app tidy, and you can always uncomment it later if you need to inspect the dataframe.
 
 ingredients_list = st.multiselect(
-    'Choose up to 5 ingredients:', my_dataframe,
+    'Choose up to 5 ingredients:', 
+    my_dataframe,
     max_selections=5
 ) #We tell users to choose up to 5 ingredients, but note that we are not enforcing that limit in code. Hence more than 5 is possible
 
@@ -56,11 +57,15 @@ ingredients_list = st.multiselect(
 if ingredients_list:
     # st.write(ingredients_list) # Output as a list with array format[0: "Apples",1: "Cantaloupe"...]
     # st.text(ingredients_list) #Output as an array without position ['Apples','Cantaloupe'...]
-
+  
 #change list to String
     ingredients_string = ''
     for fruit_chosen in ingredients_list:
         ingredients_string += fruit_chosen + ' '
+        
+        search_on=pd_df.loc[pd_df['FRUIT_NAME'] == fruit_chosen, 'SEARCH_ON'].iloc[0]
+        st.write('The search value for ', fruit_chosen,' is ', search_on, '.')
+        
         st.subheader(fruit_chosen + 'Nutrition Information')
         url = f"https://my.smoothiefroot.com/api/fruit/{fruit_chosen.strip()}"
         smoothiefroot_response = requests.get(url)
