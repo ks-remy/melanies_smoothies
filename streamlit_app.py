@@ -26,8 +26,9 @@ cnx = st.connection("snowflake") #adding it inorder to work in Snis
 session = cnx.session()
 # session = get_active_session()
 # my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'))
-my_dataframe = session.sql("SELECT FRUIT_NAME FROM smoothies.public.fruit_options")
-# st.dataframe(data = my_dataframe, use_container_width=True)
+my_dataframe = session.sql("SELECT FRUIT_NAME,SEARCH_ON FROM smoothies.public.fruit_options")
+st.dataframe(data = my_dataframe, use_container_width=True)
+st.stop()
 
 # The Streamlit Multi-select Widget
 # Add a Multiselect
