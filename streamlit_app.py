@@ -5,11 +5,6 @@ from snowflake.snowpark.functions import col # To use a Snowpark column function
 import requests  
 import snowflake.snowpark._internal
 
-fruit_chosen = "watermelon"
-url = f"https://my.smoothiefroot.com/api/fruit/{fruit_chosen.strip()}"
-smoothiefroot_response = requests.get(url)
-# st.text(smoothiefroot_response.json())
-sf_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width = True)
 
 # Write directly to the app
 st.title(f":cup_with_straw: Customize Your Smoothie :cup_with_straw:")
@@ -72,4 +67,9 @@ if ingredients_list:
         session.sql(my_insert_stmt).collect()
         st.success('Your Smoothie is ordered, '+ name_on_order+ '!', icon="✅")
 
-        
+fruit_chosen = "watermelon"
+url = f"https://my.smoothiefroot.com/api/fruit/{fruit_chosen.strip()}"
+smoothiefroot_response = requests.get(url)
+# st.text(smoothiefroot_response.json())
+sf_df = st.dataframe(data=smoothiefroot_response.json(), use_container_width = True)
+      
