@@ -2,7 +2,9 @@
 import streamlit as st
 # from snowflake.snowpark.context import get_active_session
 from snowflake.snowpark.functions import col # To use a Snowpark column function named `col`, we need to import it into our app. We’ll place the import statement close to where we plan to use it. This makes it easier for beginners to understand why it was imported and how it is used. In a later lab, we’ll move it up with other import statements to demonstrate better code organization.
-
+import requests  
+smoothiefroot_response = requests.get("[https://my.smoothiefroot.com/api/fruit/watermelon](https://my.smoothiefroot.com/api/fruit/watermelon)")  
+st.text(smoothiefroot_response)
 
 
 # Write directly to the app
