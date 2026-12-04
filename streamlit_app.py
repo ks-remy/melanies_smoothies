@@ -4,6 +4,7 @@ import streamlit as st
 from snowflake.snowpark.functions import col # To use a Snowpark column function named `col`, we need to import it into our app. We’ll place the import statement close to where we plan to use it. This makes it easier for beginners to understand why it was imported and how it is used. In a later lab, we’ll move it up with other import statements to demonstrate better code organization.
 import requests  
 import snowflake.snowpark._internal
+import pandas as pd
 
 
 # Write directly to the app
@@ -27,7 +28,12 @@ session = cnx.session()
 # session = get_active_session()
 # my_dataframe = session.table("smoothies.public.fruit_options").select(col('FRUIT_NAME'))
 my_dataframe = session.sql("SELECT FRUIT_NAME,SEARCH_ON FROM smoothies.public.fruit_options")
-st.dataframe(data = my_dataframe, use_container_width=True)
+# st.dataframe(data = my_dataframe, use_container_width=True)
+# st.stop()
+
+#Convert the snowpark Dataframe to PAndas Dataframe so we can use the LOC function
+pd_df= my_dataframe.to_pandas()
+st.dataframe(pd_df)
 st.stop()
 
 # The Streamlit Multi-select Widget
